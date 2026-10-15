@@ -1,0 +1,61 @@
+SUBJID,ARM,AVISIT,PARAM,AVAL
+P01,Placebo,Baseline,Analyte A (U/L),53.1
+P01,Placebo,Week 4,Analyte A (U/L),40.6
+P02,Placebo,Baseline,Analyte A (U/L),58.1
+P02,Placebo,Week 4,Analyte A (U/L),60.3
+P03,Placebo,Baseline,Analyte A (U/L),33.8
+P03,Placebo,Week 4,Analyte A (U/L),38.5
+P04,Placebo,Baseline,Analyte A (U/L),51.3
+P04,Placebo,Week 4,Analyte A (U/L),46.9
+P05,Placebo,Baseline,Analyte A (U/L),49.8
+P05,Placebo,Week 4,Analyte A (U/L),42.2
+P06,Placebo,Baseline,Analyte A (U/L),59.6
+P06,Placebo,Week 4,Analyte A (U/L),58.4
+P07,Placebo,Baseline,Analyte A (U/L),50.7
+P07,Placebo,Week 4,Analyte A (U/L),62.6
+P08,Placebo,Baseline,Analyte A (U/L),54.9
+P08,Placebo,Week 4,Analyte A (U/L),42.1
+P09,Placebo,Baseline,Analyte A (U/L),53.8
+P09,Placebo,Week 4,Analyte A (U/L),41.3
+P10,Placebo,Baseline,Analyte A (U/L),59.6
+P10,Placebo,Week 4,Analyte A (U/L),49.5
+L01,Low dose,Baseline,Analyte A (U/L),53.0
+L01,Low dose,Week 4,Analyte A (U/L),48.0
+L02,Low dose,Baseline,Analyte A (U/L),70.2
+L02,Low dose,Week 4,Analyte A (U/L),53.3
+L03,Low dose,Baseline,Analyte A (U/L),50.5
+L03,Low dose,Week 4,Analyte A (U/L),51.3
+L04,Low dose,Baseline,Analyte A (U/L),61.2
+L04,Low dose,Week 4,Analyte A (U/L),59.2
+L05,Low dose,Baseline,Analyte A (U/L),59.7
+L05,Low dose,Week 4,Analyte A (U/L),59.9
+L06,Low dose,Baseline,Analyte A (U/L),84.4
+L06,Low dose,Week 4,Analyte A (U/L),50.7
+L07,Low dose,Baseline,Analyte A (U/L),49.6
+L07,Low dose,Week 4,Analyte A (U/L),46.7
+L08,Low dose,Baseline,Analyte A (U/L),62.2
+L08,Low dose,Week 4,Analyte A (U/L),68.9
+L09,Low dose,Baseline,Analyte A (U/L),53.8
+L09,Low dose,Week 4,Analyte A (U/L),46.5
+L10,Low dose,Baseline,Analyte A (U/L),46.6
+L10,Low dose,Week 4,Analyte A (U/L),62.6
+H01,High dose,Baseline,Analyte A (U/L),75.4
+H01,High dose,Week 4,Analyte A (U/L),72.5
+H02,High dose,Baseline,Analyte A (U/L),56.9
+H02,High dose,Week 4,Analyte A (U/L),68.1
+H03,High dose,Baseline,Analyte A (U/L),66.5
+H03,High dose,Week 4,Analyte A (U/L),0.0
+H04,High dose,Baseline,Analyte A (U/L),77.4
+H04,High dose,Week 4,Analyte A (U/L),68.0
+H05,High dose,Baseline,Analyte A (U/L),74.5
+H05,High dose,Week 4,Analyte A (U/L),65.9
+H06,High dose,Baseline,Analyte A (U/L),68.9
+H06,High dose,Week 4,Analyte A (U/L),73.7
+H07,High dose,Baseline,Analyte A (U/L),48.6
+H07,High dose,Week 4,Analyte A (U/L),61.0
+H08,High dose,Baseline,Analyte A (U/L),59.2
+H08,High dose,Week 4,Analyte A (U/L),57.2
+H09,High dose,Baseline,Analyte A (U/L),61.5
+H09,High dose,Week 4,Analyte A (U/L),87.7
+H10,High dose,Baseline,Analyte A (U/L),54.7
+H10,High dose,Week 4,Analyte A (U/L),78.9
