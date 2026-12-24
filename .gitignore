@@ -1,3 +1,30 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# Local credentials and working files
+.env
+.env.*
+!.env.example
+data/
+input/
+inputs/
+output/
+outputs/
+local/
+private/
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.docx
+*.rtf
+*.pdf
+# Existing fictional example fixtures are allowed (review before adding new ones).
+!examples/listing.csv
+!examples/reported_table.xlsx
+!examples/output/
+examples/output/*
+!examples/output/qc_findings.xlsx
+
+

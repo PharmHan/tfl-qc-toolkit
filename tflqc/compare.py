@@ -28,7 +28,10 @@ def compare_table(listing, reported, by, output_name, value_col="AVAL", rel_tol=
     Returns (comparison DataFrame, list[Finding]).
     """
     rec = recompute(listing, by, value_col)
-    m = reported.merge(rec, on=list(by) + ["STAT"], how="outer", indicator=True)
+    keys = list(by) + ["STAT"]
+    if reported.duplicated(keys).any():
+        raise ValueError("Reported table contains duplicate group/statistic keys; resolve before comparison.")
+    m = reported.merge(rec, on=keys, how="outer", indicator=True, validate="one_to_one")
     status, findings = [], []
     for _, r in m.iterrows():
         label = ", ".join(f"{b}={r[b]}" for b in by)
@@ -61,20 +64,27 @@ def compare_table(listing, reported, by, output_name, value_col="AVAL", rel_tol=
                                     "Value is estimable but not shown.", "Populate the cell.", "Low"))
             continue
         if r["STAT"] == "n":
-            ok = int(rep) == int(val)
+            ok = math.isfinite(float(rep)) and float(rep) == float(val)
         else:
             d = _decimals(rep)
             ok = round(val, d) == round(float(rep), d) or math.isclose(val, float(rep), rel_tol=rel_tol)
         status.append("MATCH" if ok else "MISMATCH")
         if not ok:
             sev = "High" if r["STAT"] in ("n", "mean", "geomean") else "Medium"
-            rel = abs(float(rep) - val) / abs(val) * 100 if val else float("inf")
-            hint = ("Possible unit/scale error (ratio ~ power of 10)." if val and
-                    abs(math.log10(abs(float(rep) / val)) - round(math.log10(abs(float(rep) / val)))) < 0.01
-                    and round(math.log10(abs(float(rep) / val))) != 0
+            a, b = float(rep), float(val)
+            rel = abs(a - b) / abs(b) * 100 if b else float("inf")
+            # Subtract logs rather than divide: very large/small finite
+            # values can overflow/underflow a ratio before log10 is called.
+            ratio_log = (math.log10(abs(a)) - math.log10(abs(b))
+                         if a and b and math.isfinite(a) and math.isfinite(b) else None)
+            scale = (ratio_log is not None and abs(ratio_log - round(ratio_log)) < 0.01
+                     and round(ratio_log) != 0)
+            hint = ("Possible unit/scale error (ratio ~ power of 10)." if scale
                     else "Count differs: check subject inclusion/exclusion." if r["STAT"] == "n"
                     else f"Relative difference {rel:.1f}%; check source data version and derivation.")
             findings.append(Finding(output_name, f"{label}: {r['STAT']} reported {rep}, recomputed {val:.6g}.", hint,
                                     "Correct the derivation and regenerate the table from the final listing data.", sev))
     m["STATUS"] = status
     return m.drop(columns="_merge"), findings
+
+
