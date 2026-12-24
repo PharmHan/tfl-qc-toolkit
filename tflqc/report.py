@@ -8,7 +8,7 @@ SEV_ORDER = {"High": 0, "Medium": 1, "Low": 2}
 HEADER = ["No.", "Output", "Issue", "Brief analysis", "Recommended fix", "Severity"]
 
 
-def write_findings(findings, path, scope="", not_checked="", comparison=None, author="Hanlin Song"):
+def write_findings(findings, path, scope="", not_checked="", comparison=None, author="Hanlin Song", matching_rule=None):
     thin = Side(style="thin"); bd = Border(left=thin, right=thin, top=thin, bottom=thin)
     hfill = PatternFill("solid", fgColor="D9E1F2")
     findings = sorted(findings, key=lambda f: SEV_ORDER[f.severity])
@@ -33,7 +33,7 @@ def write_findings(findings, path, scope="", not_checked="", comparison=None, au
              ("Severity definitions", "High: wrong number or conclusion, must be corrected. "
               "Medium: affects interpretation or consistency, should be corrected. "
               "Low: formatting, wording or documentation."),
-             ("Matching rule", "Counts must match exactly; other statistics match when equal after rounding to "
+             ("Matching rule", matching_rule or "Counts must match exactly; other statistics match when equal after rounding to "
               "the reported decimals or within 0.1% relative difference."),
              ("Not checked", not_checked)]
     ns = wb.create_sheet("Notes")
@@ -56,3 +56,4 @@ def write_findings(findings, path, scope="", not_checked="", comparison=None, au
     wb.properties.creator = author; wb.properties.lastModifiedBy = author
     wb.save(path)
     return path
+
